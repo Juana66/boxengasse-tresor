@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fahrkartenkontrolle</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;overflow:hidden;font-family:"Baloo 2",system-ui,sans-serif;color:#fff;
+  background:linear-gradient(#1f2a6b 0%,#235f78 55%,#2f8a92 100%)}
+.berge{position:fixed;left:0;right:0;bottom:0;width:100%;height:38vh;z-index:0}
+.karte{position:relative;z-index:2;width:min(88vw,420px);background:#fff;color:#1f2a6b;border-radius:28px;padding:30px 24px 26px;text-align:center;
+  box-shadow:0 20px 50px #0007;animation:auf .5s cubic-bezier(.2,1.4,.4,1) both}
+.kopf{font-weight:800;letter-spacing:.02em;color:#235f78;font-size:15px;margin:0 0 14px}
+svg.haken{width:150px;height:150px;display:block;margin:0 auto 10px}
+.kreis{fill:#22b24c}
+.strich{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;animation:zieh .55s .45s ease-out forwards}
+.name{font-size:26px;font-weight:800;margin:0;color:#235f78;min-height:1em}
+h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:4px 0 10px;color:#1a8f3e}
+p.gute{margin:0;font-size:19px;font-weight:600}
+.flocke{position:fixed;top:-10px;z-index:1;color:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes auf{from{transform:scale(.6);opacity:0}}
+@keyframes zieh{to{stroke-dashoffset:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.karte,.flocke{animation:none}.flocke{display:none}.strich{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg class="berge" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 150 L0 90 L60 40 L95 70 L150 10 L200 75 L250 35 L310 85 L350 55 L400 80 L400 150Z" fill="#e9f3f8"/>
+  <path d="M0 150 L0 115 L70 80 L130 110 L210 70 L290 112 L360 88 L400 105 L400 150Z" fill="#fff"/>
+</svg>
+<main class="karte" role="status">
+  <p class="kopf">Fahrkartenkontrolle ✓ Winterurlaub</p>
+  <svg class="haken" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="kreis" cx="50" cy="50" r="48"/>
+    <path class="strich" d="M27 52 L43 67 L74 35"/>
+  </svg>
+  <p class="name" id="name"></p>
+  <h1>Du darfst mitfahren!</h1>
+  <p class="gute">Gute Reise und ganz viel Schnee! ❄️🏂</p>
+</main>
+<script>
+{
+  // Name steckt nur im QR-Code (#…, Base64) und wird nie an den Server geschickt
+  try {
+    const h = location.hash.slice(1);
+    if (h) {
+      const b = atob(h.replace(/-/g, '+').replace(/_/g, '/'));
+      const name = decodeURIComponent(escape(b));
+      document.getElementById('name').textContent = name;
+      document.title = name + ' – Du darfst mitfahren!';
+    }
+  } catch (e) {}
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('span');
+    f.className = 'flocke'; f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = 10 + Math.random() * 18 + 'px';
+    f.style.animationDuration = 5 + Math.random() * 7 + 's';
+    f.style.animationDelay = -Math.random() * 10 + 's';
+    document.body.appendChild(f);
+  }
+}
+</script>
+</body>
+</html>
