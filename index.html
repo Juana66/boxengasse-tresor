@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Boxengassen-Tresor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b3120f,#5e0907);--card:light-dark(#fff,#1b1b1d);--ink:light-dark(#141414,#f4f4f4);--soft:light-dark(#5b5b5b,#b9b9b9);--red:#e2231a;--gold:#ffd23c;--ok:#1d9b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,light-dark(#e2231a,#8c0f0b),var(--bg) 70%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.flag{height:28px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/28px 28px}
+header{text-align:center;color:#fff;padding:28px 16px 8px}
+h1{font:clamp(32px,7vw,52px)/1.05 "Russo One",sans-serif;margin:0;text-shadow:0 4px 0 #000}
+header p{margin:10px auto 0;max-width:34em;font-weight:800;color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.steps{display:flex;gap:8px;justify-content:center;margin:6px 0 18px}
+.steps span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:20px "Russo One";background:#0006;color:#fff;border:3px solid #fff4}
+.steps span.on{background:var(--gold);color:#111;border-color:#fff}
+.steps span.done{background:var(--ok);border-color:#fff}
+section{background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 14px 0 #0004}
+section[hidden]{display:none}
+h2{font:26px/1.15 "Russo One",sans-serif;margin:0 0 8px;color:var(--red)}
+.hint{color:var(--soft);margin:0 0 16px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 200px;font:800 22px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border-radius:14px;border:3px solid #999;background:light-dark(#fafafa,#111);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+button{font:20px "Russo One",sans-serif;padding:12px 20px;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 5px 0 #7a0b07}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0b07}
+button.ghost{background:transparent;color:var(--soft);box-shadow:none;font:800 15px Nunito;min-height:44px;padding:8px 4px;text-decoration:underline}
+.msg{min-height:1.6em;margin:12px 0 0;font-weight:800}
+.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.code{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 16px}
+.code b{font:28px "Russo One";background:#111;color:var(--gold);border-radius:10px;padding:8px 0;width:58px;text-align:center}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:0 0 18px}
+.abc div{border:2px solid light-dark(#ddd,#333);border-radius:10px;text-align:center;padding:4px 0;font-weight:800}
+.abc small{display:block;color:var(--red);font:15px "Russo One"}
+.ampel{display:flex;justify-content:center;gap:10px;background:#111;border-radius:18px;padding:16px;margin:6px 0 18px}
+.ampel i{width:min(52px,14vw);aspect-ratio:1;border-radius:50%;background:#3a0b0a;border:3px solid #000;transition:background .15s,box-shadow .15s}
+.ampel i.on{background:#ff2a1f;box-shadow:0 0 22px #ff2a1f}
+.ampel.go i{background:#2bdc5c;box-shadow:0 0 22px #2bdc5c}
+.center{text-align:center}
+video{width:100%;border-radius:16px;background:#000;display:block;margin-top:6px}
+.gift{margin-top:18px;text-align:center;font-weight:800;font-size:19px}
+.gift strong{display:block;font:clamp(24px,5vw,32px)/1.15 "Russo One";color:var(--red);margin-top:4px}
+footer{text-align:center;color:#fffc;font-weight:800;padding:0 16px 24px}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.ampel i{transition:none}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+  <h1>Der Boxengassen-Tresor</h1>
+  <p>Liebe Rennfahrer – hier drin steckt euer Weihnachtsgeschenk. Knackt die Schlösser!</p>
+</header>
+<main>
+  <div class="steps" aria-label="Fortschritt"><span id="d1">1</span><span id="d2">2</span><span id="d3">3</span></div>
+
+  <section id="s1">
+    <h2>Schloss 1: Das Lösungswort</h2>
+    <p class="hint">Löst das Kreuzworträtsel auf eurem Rätselblatt. Die Buchstaben in den roten Kästchen ergeben – von oben nach unten gelesen – das Lösungswort.</p>
+    <form id="f1"><input id="w1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lösungswort" placeholder="Lösungswort"><button>Öffnen</button></form>
+    <p class="msg" id="m1" role="status"></p>
+  </section>
+
+  <section id="s2" hidden>
+    <h2>Schloss 2: Die Geheimschrift</h2>
+    <p class="hint">Super! Hinter Schloss 1 lag dieser Zettel mit Zahlen. Jede Zahl ist ein Buchstabe: A = 1, B = 2, C = 3 … Was steht da?</p>
+    <div class="code" id="code"></div>
+    <div class="abc" id="abc"></div>
+    <form id="f2"><input id="w2" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Geheimwort" placeholder="Geheimwort"><button>Öffnen</button></form>
+    <p class="msg" id="m2" role="status"></p>
+  </section>
+
+  <section id="s3" hidden class="center">
+    <h2>Schloss 3: Die Startampel</h2>
+    <p class="hint">Alle Schlösser sind offen! Jetzt nur noch den Motor starten. Wenn alle Lichter aus sind: LOS!</p>
+    <div class="ampel" id="ampel"><i></i><i></i><i></i><i></i><i></i></div>
+    <button id="go">Motor starten</button>
+    <p class="msg" id="m3" role="status"></p>
+  </section>
+
+  <section id="s4" hidden>
+    <h2 class="center">Ihr habt’s geschafft!</h2>
+    <video id="vid" src="kart-ueberraschung.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    <p class="gift">Euer Weihnachtsgeschenk:<strong>Ein Kart-Renntag in der Arena E in Mülsen!</strong></p>
+  </section>
+</main>
+<footer>Frohe Weihnachten 2026!</footer>
+<div class="flag"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const norm = s => s.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/[^A-Z]/g,'');
+  const WORT1 = 'VOLLGAS', WORT2 = 'KARTBAHN';
+  const fast = ['Fast! Noch mal durch die Kurve …','Boxenstopp! Schaut nochmal aufs Blatt.','Hmm, der Motor stottert – probiert es nochmal!','Knapp daneben ist auch vorbei 😉 Nochmal!'];
+  let state = {stage: 1};
+
+  // Geheimschrift + ABC-Tabelle
+  $('code').innerHTML = [...WORT2].map(c => `<b>${c.charCodeAt(0) - 64}</b>`).join('');
+  $('abc').innerHTML = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c, i) => `<div>${c}<small>${i + 1}</small></div>`).join('');
+
+  function show(stage) {
+    state.stage = stage;
+    ['s1','s2','s3','s4'].forEach((id, i) => $(id).hidden = i + 1 !== stage);
+    ['d1','d2','d3'].forEach((id, i) => {
+      $(id).className = i + 1 < stage ? 'done' : (i + 1 === stage ? 'on' : '');
+    });
+  }
+  function wrong(form, msg) {
+    msg.className = 'msg bad';
+    msg.textContent = fast[Math.floor(Math.random() * fast.length)];
+    form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+  }
+  $('f1').addEventListener('submit', e => {
+    e.preventDefault();
+    if (norm($('w1').value) === WORT1) { show(2); $('w2').focus(); }
+    else wrong($('f1'), $('m1'));
+  });
+  $('f2').addEventListener('submit', e => {
+    e.preventDefault();
+    if (norm($('w2').value) === WORT2) show(3);
+    else wrong($('f2'), $('m2'));
+  });
+  $('go').addEventListener('click', () => {
+    const lights = [...$('ampel').children];
+    $('go').disabled = true; $('m3').className = 'msg'; $('m3').textContent = 'Brrrumm …';
+    lights.forEach((l, i) => setTimeout(() => l.classList.add('on'), 700 * (i + 1)));
+    setTimeout(() => {
+      lights.forEach(l => l.classList.remove('on'));
+      $('ampel').classList.add('go');
+      $('m3').className = 'msg good'; $('m3').textContent = 'LOS!';
+    }, 700 * 6);
+    setTimeout(() => {
+      show(4);
+      $('vid').play().catch(() => {}); // falls Autoplay blockiert: einfach auf Play tippen
+    }, 700 * 6 + 900);
+  });
+
+  const hot = window.claude?.hot;
+  hot?.snapshot(() => state);
+  const start = d => show(d && d.stage === 4 ? 4 : (d?.stage || 1));
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
